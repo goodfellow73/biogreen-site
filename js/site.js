@@ -790,7 +790,11 @@ const FORMS = {
       ad_user_data: 'denied', ad_personalization: 'denied',
     });
     window.gtag('js', new Date());
-    window.gtag('config', TRACKING.ga4, { anonymize_ip: true });
+    // Statistics only, as the privacy policy (8.2) says: no Google signals,
+    // no ad personalisation.
+    window.gtag('config', TRACKING.ga4, {
+      anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false,
+    });
     addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(TRACKING.ga4));
   }
 
@@ -802,6 +806,9 @@ const FORMS = {
     if (!window._fbq) window._fbq = fbq;
     fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
     addScript('https://connect.facebook.net/en_US/fbevents.js');
+    // Page views and the Lead event only (privacy policy 8.2): Meta's
+    // automatic collection of button clicks and page details is off.
+    fbq('set', 'autoConfig', false, TRACKING.metaPixel);
     fbq('init', TRACKING.metaPixel);
     fbq('track', 'PageView');
   }
