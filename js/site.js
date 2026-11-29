@@ -698,8 +698,10 @@ const FORMS = {
   'use strict';
 
   const TRACKING = {
-    ga4: '',          // Measurement ID, e.g. 'G-XXXXXXXXXX'
-    metaPixel: '',    // Pixel ID, digits only
+    // Live 29/11/2026, after the privacy policy (8.1, 8.2) was updated.
+    // Changing what these load means updating the policy first.
+    ga4: 'G-MYK24PY1C5',
+    metaPixel: '2277242556168535',
   };
 
   const KEY = 'bg-consent';
