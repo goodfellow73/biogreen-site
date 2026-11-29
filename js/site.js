@@ -845,6 +845,10 @@ const FORMS = {
     const withdrawn = before && KINDS.some(function (k) { return before[k] && !state[k]; });
     document.dispatchEvent(new CustomEvent('bg:consent', { detail: state }));
     if (withdrawn) {
+      // Tell the tools first: a loaded Analytics rewrites its cookies when the
+      // page unloads, so deleting alone left _ga_<id> behind (29/11/2026).
+      if (!state.analytics && window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      if (!state.marketing && window.fbq) window.fbq('consent', 'revoke');
       KINDS.forEach(function (k) { if (!state[k]) dropCookies(k); });
       location.reload();
       return;
@@ -975,6 +979,10 @@ const FORMS = {
     },
     open: openSettings,
   };
+
+  // Anything a tool left behind once its kind is no longer accepted goes on
+  // every page load as well.
+  KINDS.forEach(function (k) { if (!granted(k)) dropCookies(k); });
 
   bgConsent.whenGranted('analytics', loadAnalytics);
   bgConsent.whenGranted('marketing', loadPixel);
