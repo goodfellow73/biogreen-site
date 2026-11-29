@@ -155,6 +155,20 @@ const FORMS = {
     return note;
   }
 
+  /* Meta Pixel "Lead" (the client, 29/11/2026): once for every enquiry that
+     reached Make, from whichever form, and only where the visitor accepted
+     marketing cookies (the pixel is not even loaded otherwise). The form and
+     the purpose go along; no names, phones or e-mails ever do. The payload to
+     Make is untouched. */
+  function trackLead(data) {
+    if (!window.bgConsent || !window.bgConsent.get('marketing') || typeof window.fbq !== 'function') return false;
+    const params = { content_name: data.form_type, content_category: data.intent || data.form_type };
+    if (data.product) params.content_ids = [data.product];
+    window.fbq('track', 'Lead', params,
+      { eventID: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+    return true;
+  }
+
   function wireForm(form, onSuccess) {
     const button = form.querySelector('button[type="submit"]');
     const label = button && button.querySelector('span');
@@ -162,20 +176,27 @@ const FORMS = {
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      // One enquiry per send: a second submit while the first is on its way
+      // (a double tap, Enter twice) is ignored — one row in Make, one Lead.
+      if (form.dataset.sending) return;
       if (!validate(form)) return;
+      form.dataset.sending = '1';
 
       const note = form.querySelector('[data-send-error]');
       if (note) note.hidden = true;
       if (button) button.disabled = true;
       if (label) label.textContent = 'שולח…';
 
+      const sent = payloadOf(form);
       send(form).then(function () {
+        const tracked = trackLead(sent);
         form.reset();
-        onSuccess();
+        onSuccess(tracked);
       }).catch(function (err) {
         console.error('[BioGreen] form send failed', err);
         failureNote(form).focus && failureNote(form).focus();
       }).then(function () {
+        delete form.dataset.sending;
         if (button) button.disabled = false;
         if (label) label.textContent = original;
       });
@@ -189,11 +210,13 @@ const FORMS = {
   document.querySelectorAll('form[data-form-type][data-form-done], form[data-form-type][data-form-redirect]').forEach(function (form) {
     const done = document.getElementById(form.getAttribute('data-form-done'));
     const redirect = form.getAttribute('data-form-redirect');
-    wireForm(form, function () {
+    wireForm(form, function (tracked) {
       // A thank-you page of its own (the guide's download button lives
-      // there), relative to this page.
+      // there), relative to this page. A moment's wait when a Lead was just
+      // sent, so leaving the page does not cut it off.
       if (redirect) {
-        window.location.href = new URL(redirect, window.location.href).href;
+        const go = function () { window.location.href = new URL(redirect, window.location.href).href; };
+        if (tracked) setTimeout(go, 400); else go();
         return;
       }
       form.hidden = true;
