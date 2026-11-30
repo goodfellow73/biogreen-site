@@ -182,6 +182,32 @@ const FORMS = {
     return sent;
   }
 
+  /* GA4 "click_whatsapp" / "click_phone" (the client, 01/12/2026): every
+     WhatsApp (wa.me) and phone (tel:) link, from the header, the menu, the
+     sticky bar, the footer or the page itself, with the page it was on.
+     Analytics only, and only with the statistics consent; the Meta Pixel
+     records page views and form sends alone (privacy policy 8.2). */
+  function linkPlace(a) {
+    const places = [['.mobile-bar', 'mobile_bar'], ['.mobile-nav', 'menu'], ['.site-header', 'header'],
+      ['.fab', 'floating'], ['.quick-contact', 'contact_band'], ['.site-footer', 'footer']];
+    for (let i = 0; i < places.length; i++) if (a.closest(places[i][0])) return places[i][1];
+    return 'page';
+  }
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    const name = /^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href) || a.hasAttribute('data-wa') ? 'click_whatsapp'
+      : /^tel:/i.test(href) ? 'click_phone' : '';
+    if (!name || !window.bgConsent || !window.bgConsent.get('analytics') || typeof window.gtag !== 'function') return;
+    window.gtag('event', name, {
+      page_path: location.pathname,
+      page_label: document.body.getAttribute('data-page-label') || '',
+      link_location: linkPlace(a),
+      transport_type: 'beacon',
+    });
+  }, true);
+
   function wireForm(form, onSuccess) {
     const button = form.querySelector('button[type="submit"]');
     const label = button && button.querySelector('span');
