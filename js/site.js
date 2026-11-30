@@ -155,18 +155,31 @@ const FORMS = {
     return note;
   }
 
-  /* Meta Pixel "Lead" (the client, 29/11/2026): once for every enquiry that
-     reached Make, from whichever form, and only where the visitor accepted
-     marketing cookies (the pixel is not even loaded otherwise). The form and
+  /* Meta Pixel "Lead" (the client, 29/11/2026) and GA4 "generate_lead"
+     (30/11/2026): once for every enquiry that reached Make, from whichever
+     form, each only where the visitor accepted its kind of cookies (the tool
+     is not even loaded otherwise). The form and
      the purpose go along; no names, phones or e-mails ever do. The payload to
      Make is untouched. */
   function trackLead(data) {
-    if (!window.bgConsent || !window.bgConsent.get('marketing') || typeof window.fbq !== 'function') return false;
-    const params = { content_name: data.form_type, content_category: data.intent || data.form_type };
-    if (data.product) params.content_ids = [data.product];
-    window.fbq('track', 'Lead', params,
-      { eventID: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
-    return true;
+    const consent = window.bgConsent;
+    let sent = false;
+    // Google Analytics: generate_lead (the client, 30/11/2026), only with
+    // the statistics consent.
+    if (consent && consent.get('analytics') && typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', {
+        form_type: data.form_type, lead_intent: data.intent || '', product_name: data.product || '',
+      });
+      sent = true;
+    }
+    if (consent && consent.get('marketing') && typeof window.fbq === 'function') {
+      const params = { content_name: data.form_type, content_category: data.intent || data.form_type };
+      if (data.product) params.content_ids = [data.product];
+      window.fbq('track', 'Lead', params,
+        { eventID: 'lead-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+      sent = true;
+    }
+    return sent;
   }
 
   function wireForm(form, onSuccess) {
