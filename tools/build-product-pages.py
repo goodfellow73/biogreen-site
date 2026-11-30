@@ -315,14 +315,19 @@ def faq_jsonld(tabs):
 
 
 def product_jsonld(prod, page, cat_label):
+    # Not "Product": Google requires a price, a review or a rating for that
+    # type, and these products are sold by quote, with neither (Search Console,
+    # 30/11/2026). The page's place in the site instead: home > catalogue >
+    # product, which Google shows as the breadcrumb in results.
+    site = 'https://www.bio-green.co.il/'
     doc = {
-        '@context': 'https://schema.org', '@type': 'Product',
-        'name': prod['name'],
-        'category': cat_label,
-        'description': page.get('lede', ''),
-        'image': f"https://www.bio-green.co.il/{prod['image']}",
-        'brand': {'@type': 'Brand', 'name': 'BioGreen'},
-        'sku': prod['slug'],
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'ביו-גרין', 'item': site},
+            {'@type': 'ListItem', 'position': 2, 'name': 'מוצרים', 'item': site + 'products/'},
+            {'@type': 'ListItem', 'position': 3, 'name': prod['name'],
+             'item': site + 'products/' + prod['slug'] + '/'},
+        ],
     }
     return ('<script type="application/ld+json">\n'
             + json.dumps(doc, ensure_ascii=False, indent=2) + '\n</script>')

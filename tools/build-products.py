@@ -150,17 +150,14 @@ def tabs(categories, products):
 
 
 def jsonld(products, cats):
+    # A list of links to the product pages, not "Product" items: Google
+    # requires a price, a review or a rating for those, and these products are
+    # sold by quote (Search Console, 30/11/2026).
     items = [{
         '@type': 'ListItem',
         'position': n,
-        'item': {
-            '@type': 'Product',
-            'name': p['name'],
-            'category': cats[p['category']],
-            'image': f"https://www.bio-green.co.il/{p['image']}",
-            'description': ' · '.join(p.get('benefits', [])),
-            'brand': {'@type': 'Brand', 'name': 'BioGreen'},
-        },
+        'name': p['name'],
+        'url': f"https://www.bio-green.co.il/products/{p['slug']}/",
     } for n, p in enumerate(products, 1)]
     doc = {'@context': 'https://schema.org', '@type': 'ItemList',
            'name': 'קטלוג מוצרים לעסקים', 'itemListElement': items}
