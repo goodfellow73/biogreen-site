@@ -295,13 +295,29 @@
 <div class="pp-tabbar">
   <div class="shell">
     <div class="bg-tabs" role="tablist" aria-label="מידע על המוצר">
-        <button class="bg-tab bg-tab--active" type="button" role="tab" aria-selected="true" aria-controls="tab-faq" data-tab="faq">שאלות נפוצות</button>
+        <button class="bg-tab bg-tab--active" type="button" role="tab" aria-selected="true" aria-controls="tab-description" data-tab="description">תיאור</button>
+        <button class="bg-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-audience" data-tab="audience">למי מתאים</button>
+        <button class="bg-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-faq" data-tab="faq">שאלות נפוצות</button>
     </div>
   </div>
 </div>
 
 <div class="shell pp-panels">
-    <section class="pp-panel" id="tab-faq" role="tabpanel">
+    <section class="pp-panel" id="tab-description" role="tabpanel">
+      <h2 class="pp-panel__title">על חומר הגלם</h2>
+      <div class="pp-prose">
+<p>אבקה מפרי האננס, שמשמרת את הטעם והצבע של הפרי. היא מתמוססת בקלות בנוזלים ומתאימה לשילוב במשקאות ובשייקים, בתערובות אבקה, בתוספים ובמוצרי מזון.</p>
+<p>החומר מגיע עם תעודת אנליזה (COA) ומפרט טכני מהיצרן. במפרט מפורטים בין השאר גודל החלקיקים, הלחות ותנאי האחסון.</p>
+      </div>
+    </section>
+    <section class="pp-panel" id="tab-audience" role="tabpanel" hidden>
+      <h2 class="pp-panel__title">למי זה מתאים</h2>
+      <div class="pp-prose">
+<p>יצרני משקאות ושייקים, יצרני תוספי תזונה, מפעלי מזון ומותגים פרטיים.</p>
+<p>אפשר לשלב את האבקה גם במוצר <span class="nowrap">Private Label</span> שאנחנו מפתחים עבורכם.</p>
+      </div>
+    </section>
+    <section class="pp-panel" id="tab-faq" role="tabpanel" hidden>
       <h2 class="pp-panel__title">שאלות נפוצות</h2>
       <div class="faq__list">
         <div class="bg-faq bg-faq--open">
