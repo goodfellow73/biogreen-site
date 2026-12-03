@@ -149,47 +149,7 @@
       "labels": [
         {
           "text": "ירקות",
-          "tone": "commercial"
-        }
-      ],
-      "benefits": [
-        "לתעשיית המזון והתוספים",
-        "אספקה בכמויות",
-        "אישורי איכות"
-      ],
-      "featured": null,
-      "published": true
-    },
-    {
-      "slug": "tart-cherry",
-      "name": "אבקת דובדבן חמוץ (Tart Cherry)",
-      "category": "raw-materials",
-      "image": "assets/img/product-tart-cherry.jpg",
-      "imageAlt": "ערימת אבקת דובדבן חמוץ בצבע בורדו ולידה אשכול דובדבנים אדומים, על רקע לבן",
-      "labels": [
-        {
-          "text": "פירות",
-          "tone": "commercial"
-        }
-      ],
-      "benefits": [
-        "לתעשיית המזון והתוספים",
-        "אספקה בכמויות",
-        "אישורי איכות"
-      ],
-      "featured": null,
-      "published": true
-    },
-    {
-      "slug": "sea-buckthorn",
-      "name": "אבקת אובליפיחה (Sea Buckthorn)",
-      "category": "raw-materials",
-      "image": "assets/img/product-sea-buckthorn.jpg",
-      "imageAlt": "ערימת אבקת אובליפיחה כתומה ולידה ענף אובליפיחה עם פירות כתומים ועלים צרים, על רקע לבן",
-      "labels": [
-        {
-          "text": "פירות",
-          "tone": "commercial"
+          "tone": "natural"
         }
       ],
       "benefits": [
@@ -209,27 +169,7 @@
       "labels": [
         {
           "text": "חומצות אמינו",
-          "tone": "commercial"
-        }
-      ],
-      "benefits": [
-        "לתעשיית התוספים",
-        "אספקה בכמויות",
-        "אישורי איכות"
-      ],
-      "featured": null,
-      "published": true
-    },
-    {
-      "slug": "bcaa",
-      "name": "BCAA אינסטנט ו-L-לאוצין",
-      "category": "raw-materials",
-      "image": "assets/img/product-bcaa.jpg",
-      "imageAlt": "ערימת אבקת BCAA לבנה ועדינה ולידה כוס מים שבה האבקה מתמוססת, על רקע לבן",
-      "labels": [
-        {
-          "text": "חומצות אמינו",
-          "tone": "commercial"
+          "tone": "reg"
         }
       ],
       "benefits": [
@@ -249,7 +189,7 @@
       "labels": [
         {
           "text": "תה ירוק",
-          "tone": "commercial"
+          "tone": "neutral"
         }
       ],
       "benefits": [
@@ -269,7 +209,7 @@
       "labels": [
         {
           "text": "פירות",
-          "tone": "commercial"
+          "tone": "sand"
         },
         {
           "text": "טהור",
@@ -282,6 +222,66 @@
         "אישורי איכות"
       ],
       "featured": 3,
+      "published": true
+    },
+    {
+      "slug": "tart-cherry",
+      "name": "אבקת דובדבן חמוץ (Tart Cherry)",
+      "category": "raw-materials",
+      "image": "assets/img/product-tart-cherry.jpg",
+      "imageAlt": "ערימת אבקת דובדבן חמוץ בצבע בורדו ולידה אשכול דובדבנים אדומים, על רקע לבן",
+      "labels": [
+        {
+          "text": "פירות",
+          "tone": "sand"
+        }
+      ],
+      "benefits": [
+        "לתעשיית המזון והתוספים",
+        "אספקה בכמויות",
+        "אישורי איכות"
+      ],
+      "featured": null,
+      "published": true
+    },
+    {
+      "slug": "bcaa",
+      "name": "BCAA אינסטנט ו-L-לאוצין",
+      "category": "raw-materials",
+      "image": "assets/img/product-bcaa.jpg",
+      "imageAlt": "ערימת אבקת BCAA לבנה ועדינה ולידה כוס מים שבה האבקה מתמוססת, על רקע לבן",
+      "labels": [
+        {
+          "text": "חומצות אמינו",
+          "tone": "reg"
+        }
+      ],
+      "benefits": [
+        "לתעשיית התוספים",
+        "אספקה בכמויות",
+        "אישורי איכות"
+      ],
+      "featured": null,
+      "published": true
+    },
+    {
+      "slug": "sea-buckthorn",
+      "name": "אבקת אובליפיחה (Sea Buckthorn)",
+      "category": "raw-materials",
+      "image": "assets/img/product-sea-buckthorn.jpg",
+      "imageAlt": "ערימת אבקת אובליפיחה כתומה ולידה ענף אובליפיחה עם פירות כתומים ועלים צרים, על רקע לבן",
+      "labels": [
+        {
+          "text": "פירות",
+          "tone": "sand"
+        }
+      ],
+      "benefits": [
+        "לתעשיית המזון והתוספים",
+        "אספקה בכמויות",
+        "אישורי איכות"
+      ],
+      "featured": null,
       "published": true
     },
     {
