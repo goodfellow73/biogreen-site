@@ -48,6 +48,7 @@ PAGE_DIR = os.path.join(ROOT, 'data', 'product-pages')
 # shared host that is most of what a build used to cost: every photo, on
 # every save.
 SOURCES = os.path.join(ROOT, 'data', 'image-sources.json')
+PLACEHOLDER_IMAGE = 'assets/img/placeholder-product.jpg'   # a product with no photo yet
 try:
     with open(SOURCES, encoding='utf-8') as _f:
         _seen_sources = json.load(_f)
@@ -453,10 +454,15 @@ def main():
 
         media = ((p.get('_embedded') or {}).get('wp:featuredmedia') or [{}])[0]
         src = media.get('source_url')
-        if not src:
-            die(f"'{slug}' has no featured image.")
-        image = grab_image(src, slug)
-        alt = clean(field(p, 'image_alt')) or clean(media.get('alt_text')) or name
+        if src:
+            image = grab_image(src, slug)
+            alt = clean(field(p, 'image_alt')) or clean(media.get('alt_text')) or name
+        else:
+            # A product may go up before its photo (the client, 03/12/2026):
+            # the site's quiet placeholder, decorative (the name is right
+            # beside it), until a featured image is set in WordPress.
+            image, alt = PLACEHOLDER_IMAGE, ''
+            print(f"  '{slug}' has no featured image yet: shown with the placeholder")
 
         labels = []
         for i in (1, 2, 3):
