@@ -457,13 +457,20 @@ def drop_attr(tag, name):
     return re.sub(r'\s%s(?:="[^"]*")?(?=[\s/>])' % re.escape(name), '', tag, count=1)
 
 
+def src_attr(tag):
+    """Where an image field keeps its file: src, or srcset on a <picture>'s
+    <source> (the home hero's phone image, so a phone downloads only its own
+    image, 03/12/2026)."""
+    return 'srcset' if re.match(r'<source\b', tag) else 'src'
+
+
 def read_image(tag, page_dir):
     """'path' or 'path\\nalt', path from the site root without its slash."""
-    src = attr(tag, 'src') or ''
+    src = attr(tag, src_attr(tag)) or ''
     path = site_url(src, page_dir).lstrip('/') if src and not src.startswith('http') else src
     if has_attr(tag, 'hidden'):
         path = ''
-    if attr(tag, 'aria-hidden') == 'true':
+    if attr(tag, 'aria-hidden') == 'true' or src_attr(tag) == 'srcset':
         return path
     alt = attr(tag, 'alt') or ''
     return path + (f'\n{alt}' if alt else '')
@@ -479,15 +486,15 @@ def write_image(tag, value, page_dir):
     if not path:
         path = attr(tag, 'data-cms-default') or ''
     if not path:
-        tag = drop_attr(tag, 'src')
+        tag = drop_attr(tag, src_attr(tag))
         return tag if has_attr(tag, 'hidden') else re.sub(r'\s*/?>$', lambda m: ' hidden' + m.group(0).lstrip(), tag, count=1)
     if not re.match(r'^(?:https?://|assets/)', path):
         return tag                      # not an image the build made: leave the page's
     src = path if path.startswith('http') else page_href('/' + path, page_dir)
-    tag = drop_attr(set_attr(tag, 'src', src), 'hidden')
+    tag = drop_attr(set_attr(tag, src_attr(tag), src), 'hidden')
     # A decorative image keeps alt="" whatever is typed; for the others, an
-    # empty alt keeps the page's.
-    if attr(tag, 'aria-hidden') != 'true' and alt:
+    # empty alt keeps the page's. A <source> has none (its <img> does).
+    if attr(tag, 'aria-hidden') != 'true' and src_attr(tag) == 'src' and alt:
         tag = set_attr(tag, 'alt', alt)
     return tag
 

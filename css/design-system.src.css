@@ -1,0 +1,14 @@
+/* BioGreen design system — the list of token files (copied from the
+   design-system package; do not edit them by hand; site-specific styles live
+   in site.css).
+
+   tools/bundle-css.py joins them, in this order, into css/design-system.css,
+   the one file the pages load: a chain of @imports made the browser find
+   them only after the first file had arrived (PageSpeed, 03/12/2026). */
+
+@import url("fonts.css");
+@import url("colors.css");
+@import url("typography.css");
+@import url("spacing.css");
+@import url("base.css");
+@import url("components.css");

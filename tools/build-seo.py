@@ -61,7 +61,8 @@ def share_image(src, page_dir):
             s = attr(re.search(r'<img\b[^>]*>', m.group(0)).group(0), 'src') or ''
             path = os.path.normpath(os.path.join(page_dir, s.split('?')[0])).replace(os.sep, '/')
             if (s and not s.startswith(('http', 'data:')) and os.path.exists(os.path.join(ROOT, path))
-                    and not path.endswith('placeholder-product.jpg')):     # no photo yet: the site's own
+                    and not path.endswith('placeholder-product.jpg')       # no photo yet: the site's own
+                    and not path.endswith('.webp')):     # not every network previews WebP: the site's JPEG
                 return path
     return DEFAULT_IMAGE
 

@@ -33,7 +33,7 @@
               "key": "hero.image",
               "label": "תמונת רקע לבאנר",
               "type": "image",
-              "value": "assets/img/cms-about-hero-image-c43cd33d.png",
+              "value": "assets/img/cms-about-hero-image-c43cd33d.webp",
               "help": "תמונה רוחבית, לפחות 1600 פיקסלים ברוחב, JPG, בלי טקסט. מוצגת מעומעמת בצד הבאנר, ובמובייל ברקע מאחורי הכותרת — עדיפה תמונה בהירה ושקטה, עם הנושא במרכז.",
               "default": "",
               "decorative": true
@@ -562,7 +562,7 @@
               "key": "hero.image",
               "label": "תמונה ראשית (כמו במאמרים)",
               "type": "image",
-              "value": "assets/img/cms-detox-patches-hero-image-3b6cab5f.jpg\nשלוש קופסאות של פדים לניקוי רעלים מבית ביו-גרין: מהדורת הזהב, מהדורת מגה דיטוקס ומהדורת המנטה.",
+              "value": "assets/img/cms-detox-patches-hero-image-3b6cab5f.webp\nשלוש קופסאות של פדים לניקוי רעלים מבית ביו-גרין: מהדורת הזהב, מהדורת מגה דיטוקס ומהדורת המנטה.",
               "help": "תמונה רוחבית ביחס 16:9, לפחות 1600 על 900 פיקסלים, JPG, בלי טקסט. מוצגת מתחת לכותרת, כמו בעמודי המאמרים. בשורת הטקסט החלופי: תיאור קצר של מה שרואים בתמונה.",
               "default": "",
               "decorative": false
@@ -1138,21 +1138,21 @@
               "fixed": 3
             },
             {
-              "key": "hero.image",
-              "label": "תמונת הבאנר",
-              "type": "image",
-              "value": "assets/img/cms-home-hero-image-1198b037.png\nחומרי גלם טבעיים, ג׳ינג׳ר, כורכום ועשבי תיבול, וכמוסות בצנצנת זכוכית ליד מעבדה. התמונה להמחשה בלבד.",
-              "help": "במחשב מוצגת כרקע של כל אזור הפתיחה, ברוחב מלא, והמוצרים יושבים בתחתית; החלק העליון מובהר מאחורי הטקסט. רצוי JPG ברוחב 2400 פיקסלים לפחות, עם המוצרים בשליש התחתון ורקע בהיר ושקט מעליהם. בטלפון מוצגת",
-              "default": "assets/img/hero-macro.jpg",
-              "decorative": false
-            },
-            {
               "key": "hero.image_mobile",
               "label": "תמונה לטלפון",
               "type": "image",
-              "value": "assets/img/cms-home-hero-image-mobile-e4a313f6.jpg\nחומרי גלם טבעיים, ג׳ינג׳ר, כורכום ועשבי תיבול, וכמוסות בצנצנת זכוכית ליד על רקע נקי.",
+              "value": "assets/img/cms-home-hero-image-mobile-e4a313f6.webp",
               "help": "מוצגת בטלפון במקום תמונת הבאנר, ברוחב מלא ובלי חיתוך. רצוי ביחס 3:1 (למשל 2172 על 724), על רקע בצבע הרקע של האתר (#F7F8F3). ריק = בטלפון מוצגת תמונת הבאנר הרגילה.",
               "default": "",
+              "decorative": false
+            },
+            {
+              "key": "hero.image",
+              "label": "תמונת הבאנר",
+              "type": "image",
+              "value": "assets/img/cms-home-hero-image-1198b037.webp\nחומרי גלם טבעיים, ג׳ינג׳ר, כורכום ועשבי תיבול, וכמוסות בצנצנת זכוכית ליד מעבדה. התמונה להמחשה בלבד.",
+              "help": "במחשב מוצגת כרקע של כל אזור הפתיחה, ברוחב מלא, והמוצרים יושבים בתחתית; החלק העליון מובהר מאחורי הטקסט. רצוי JPG ברוחב 2400 פיקסלים לפחות, עם המוצרים בשליש התחתון ורקע בהיר ושקט מעליהם. בטלפון מוצגת",
+              "default": "assets/img/hero-macro.jpg",
               "decorative": false
             }
           ]
@@ -1468,7 +1468,7 @@
               "key": "hero.image",
               "label": "תמונת רקע לבאנר",
               "type": "image",
-              "value": "assets/img/cms-import-hero-image-a42149ef.jpg",
+              "value": "assets/img/cms-import-hero-image-a42149ef.webp",
               "help": "תמונה רוחבית, לפחות 1600 פיקסלים ברוחב, JPG, בלי טקסט. מוצגת מעומעמת בצד הבאנר, ובמובייל ברקע מאחורי הכותרת — עדיפה תמונה בהירה ושקטה, עם הנושא במרכז.",
               "default": "assets/img/bg-import-botanical.jpg",
               "decorative": true
@@ -1477,7 +1477,7 @@
               "key": "hero.image_mobile",
               "label": "תמונת רקע לטלפון (לא חובה)",
               "type": "image",
-              "value": "assets/img/cms-import-hero-image-mobile-8d6bb12e.jpg",
+              "value": "assets/img/cms-import-hero-image-mobile-8d6bb12e.webp",
               "help": "מוצגת בטלפון (עד 768 פיקסלים ברוחב) במקום תמונת הרקע לבאנר. תמונה לאורך או ריבועית, בהירה ושקטה, בלי טקסט. ריק = בטלפון מוצגת תמונת הרקע הרגילה.",
               "default": "",
               "decorative": true
@@ -1795,7 +1795,7 @@
               "key": "hero.image",
               "label": "תמונת רקע לבאנר",
               "type": "image",
-              "value": "assets/img/cms-knowledge-hero-image-50b3297e.jpg",
+              "value": "assets/img/cms-knowledge-hero-image-50b3297e.webp",
               "help": "תמונה רוחבית, לפחות 1600 פיקסלים ברוחב, JPG, בלי טקסט. מוצגת מעומעמת בצד הבאנר, ובמובייל ברקע מאחורי הכותרת — עדיפה תמונה בהירה ושקטה, עם הנושא במרכז.",
               "default": "",
               "decorative": true
@@ -1804,7 +1804,7 @@
               "key": "hero.image_mobile",
               "label": "תמונת רקע לטלפון (לא חובה)",
               "type": "image",
-              "value": "assets/img/cms-knowledge-hero-image-mobile-071b3964.jpg",
+              "value": "assets/img/cms-knowledge-hero-image-mobile-071b3964.webp",
               "help": "מוצגת בטלפון (עד 768 פיקסלים ברוחב) במקום תמונת הרקע לבאנר. תמונה לאורך או ריבועית, בהירה ושקטה, בלי טקסט. ריק = בטלפון מוצגת תמונת הרקע הרגילה.",
               "default": "",
               "decorative": true
@@ -2318,7 +2318,7 @@
               "key": "hero.image",
               "label": "תמונת רקע לבאנר",
               "type": "image",
-              "value": "assets/img/cms-private-label-hero-image-e6687d09.jpg",
+              "value": "assets/img/cms-private-label-hero-image-e6687d09.webp",
               "help": "תמונה רוחבית, לפחות 1600 פיקסלים ברוחב, JPG, בלי טקסט. מוצגת מעומעמת בצד הבאנר, ובמובייל ברקע מאחורי הכותרת — עדיפה תמונה בהירה ושקטה, עם הנושא במרכז.",
               "default": "assets/img/bg-import-botanical.jpg",
               "decorative": true
@@ -2327,7 +2327,7 @@
               "key": "hero.image_mobile",
               "label": "תמונת רקע לטלפון (לא חובה)",
               "type": "image",
-              "value": "assets/img/cms-private-label-hero-image-mobile-2e11bcf4.jpg",
+              "value": "assets/img/cms-private-label-hero-image-mobile-2e11bcf4.webp",
               "help": "מוצגת בטלפון (עד 768 פיקסלים ברוחב) במקום תמונת הרקע לבאנר. תמונה לאורך או ריבועית, בהירה ושקטה, בלי טקסט. ריק = בטלפון מוצגת תמונת הרקע הרגילה.",
               "default": "",
               "decorative": true

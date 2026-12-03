@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/heebo-700-hebrew.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/assistant-400-hebrew.woff2" crossorigin>
-<link rel="stylesheet" href="css/design-system.css?v=4b040095">
-<link rel="stylesheet" href="css/site.css?v=3c635503">
+<link rel="stylesheet" href="css/design-system.css?v=aaede1e9">
+<link rel="stylesheet" href="css/site.css?v=5a52603b">
 <!-- seo:start (tools/build-seo.py) -->
 <link rel="canonical" href="https://www.bio-green.co.il/">
 <meta property="og:type" content="website">
@@ -263,7 +263,7 @@
      Block 1 — Hero
      ============================================================ -->
 <section data-cms-section="hero" data-cms-section-label="באנר ראשי" class="hero" id="hero">
-  <img class="hero__bg" src="assets/img/bg-hero-botanical.jpg" alt="" aria-hidden="true">
+  <img class="hero__bg" src="assets/img/bg-hero-botanical.jpg" alt="" aria-hidden="true" loading="lazy">
   <div class="shell hero__grid">
     <div>
       <span class="bg-eyebrow"><span class="bg-eyebrow__dot"></span><span data-cms="hero.eyebrow" data-cms-label="שורה קטנה מעל הכותרת">יבוא · רגולציה · אספקה לעסקים</span></span>
@@ -293,8 +293,10 @@
     </div>
 
     <div class="hero__media">
-      <img class="hero__img" data-cms="hero.image" data-cms-label="תמונת הבאנר" data-cms-type="image" data-cms-default="assets/img/hero-macro.jpg" data-cms-help="במחשב מוצגת כרקע של כל אזור הפתיחה, ברוחב מלא, והמוצרים יושבים בתחתית; החלק העליון מובהר מאחורי הטקסט. רצוי JPG ברוחב 2400 פיקסלים לפחות, עם המוצרים בשליש התחתון ורקע בהיר ושקט מעליהם. בטלפון מוצגת "תמונה לטלפון", ואם היא ריקה, התמונה הזו." src="assets/img/cms-home-hero-image-1198b037.png" alt="חומרי גלם טבעיים, ג׳ינג׳ר, כורכום ועשבי תיבול, וכמוסות בצנצנת זכוכית ליד מעבדה. התמונה להמחשה בלבד." width="1600" height="900">
-      <img class="hero__img--mobile" data-cms="hero.image_mobile" data-cms-label="תמונה לטלפון" data-cms-type="image" data-cms-default="" data-cms-help="מוצגת בטלפון במקום תמונת הבאנר, ברוחב מלא ובלי חיתוך. רצוי ביחס 3:1 (למשל 2172 על 724), על רקע בצבע הרקע של האתר (#F7F8F3). ריק = בטלפון מוצגת תמונת הבאנר הרגילה." alt="חומרי גלם טבעיים, ג׳ינג׳ר, כורכום ועשבי תיבול, וכמוסות בצנצנת זכוכית ליד על רקע נקי." loading="lazy" src="assets/img/cms-home-hero-image-mobile-e4a313f6.jpg">
+      <picture class="hero__picture">
+        <source class="hero__src--mobile" media="(max-width: 768px)" data-cms="hero.image_mobile" data-cms-label="תמונה לטלפון" data-cms-type="image" data-cms-default="" data-cms-help="מוצגת בטלפון במקום תמונת הבאנר, ברוחב מלא ובלי חיתוך. רצוי ביחס 3:1 (למשל 2172 על 724), על רקע בצבע הרקע של האתר (#F7F8F3). ריק = בטלפון מוצגת תמונת הבאנר הרגילה." srcset="assets/img/cms-home-hero-image-mobile-e4a313f6.webp">
+        <img class="hero__img" data-cms="hero.image" data-cms-label="תמונת הבאנר" data-cms-type="image" data-cms-default="assets/img/hero-macro.jpg" data-cms-help="במחשב מוצגת כרקע של כל אזור הפתיחה, ברוחב מלא, והמוצרים יושבים בתחתית; החלק העליון מובהר מאחורי הטקסט. רצוי JPG ברוחב 2400 פיקסלים לפחות, עם המוצרים בשליש התחתון ורקע בהיר ושקט מעליהם. בטלפון מוצגת "תמונה לטלפון", ואם היא ריקה, התמונה הזו." src="assets/img/cms-home-hero-image-1198b037.webp" alt="חומרי גלם טבעיים, ג׳ינג׳ר, כורכום ועשבי תיבול, וכמוסות בצנצנת זכוכית ליד מעבדה. התמונה להמחשה בלבד." width="1600" height="900" fetchpriority="high">
+      </picture>
     </div>
   </div>
 </section>
@@ -465,7 +467,7 @@
 <!-- products:featured:start -->
       <article class="bg-card bg-card--interactive product" data-category="supplements" data-slug="curcumin-185">
         <div class="product__media">
-          <img src="assets/img/product-curcumin-185.jpg" alt="כורכומין 185 — אריזת המוצר." loading="lazy">
+          <img src="assets/img/product-curcumin-185-1edb61a8.webp" alt="כורכומין 185 — אריזת המוצר." loading="lazy">
           <div class="product__labels">
             <span class="bg-label bg-label--sand">ספיגה פי 185</span>
             <span class="bg-label bg-label--natural">מבוסס מחקר</span>
@@ -489,7 +491,7 @@
       </article>
       <article class="bg-card bg-card--interactive product" data-category="detox-patches" data-slug="mega-detox">
         <div class="product__media">
-          <img src="assets/img/product-mega-detox.jpg" alt="אריזת פדים לניקוי רעלים מגה דיטוקס מבית Kenrico, מארז 6 פדים" loading="lazy">
+          <img src="assets/img/product-mega-detox-89789e56.webp" alt="אריזת פדים לניקוי רעלים מגה דיטוקס מבית Kenrico, מארז 6 פדים" loading="lazy">
           <div class="product__labels">
             <span class="bg-label bg-label--natural">פי 2 בגודל</span>
             <span class="bg-label bg-label--neutral">תוצרת יפן</span>
@@ -513,7 +515,7 @@
       </article>
       <article class="bg-card bg-card--interactive product" data-category="raw-materials" data-slug="pineapple-powder">
         <div class="product__media">
-          <img src="assets/img/product-pineapple-powder.jpg" alt="ערימת אבקת אננס בצבע צהוב-זהוב ולידה שתי פרוסות אננס עגולות, על רקע לבן" loading="lazy">
+          <img src="assets/img/product-pineapple-powder-4fbafef9.webp" alt="ערימת אבקת אננס בצבע צהוב-זהוב ולידה שתי פרוסות אננס עגולות, על רקע לבן" loading="lazy">
           <div class="product__labels">
             <span class="bg-label bg-label--sand">פירות</span>
           </div>

@@ -118,9 +118,20 @@ RewriteRule ^קערת-בודהה-צבעונית-ובריאותית/?$ /knowledge
 RewriteRule ^(?:shop|product|product-category)(?:/.*)?$ /products/? [R=301,L]
 </IfModule>
 
-# Pages are rebuilt often: browsers check back; CSS/JS/images carry ?v= stamps.
+# Pages are rebuilt often: browsers check back. CSS, JS and fonts carry a
+# ?v= stamp that changes with their content: a year, never re-checked.
+# Images from WordPress carry a fingerprint in their name; the site's own
+# keep theirs for long too: 30 days (PageSpeed, 03/12/2026).
 <IfModule mod_headers.c>
 <FilesMatch "\.html$">
 Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(css|js|woff2)$">
+Header unset Expires
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|jpe?g|png|svg|ico)$">
+Header unset Expires
+Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
 </IfModule>

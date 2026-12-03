@@ -20,6 +20,7 @@ on:
       - 'data/**'
       - 'tools/**'
       - 'assets/img/**'
+      - 'css/**'
       - '.github/workflows/build.yml'
   repository_dispatch:
     types: [wp-content-updated]
@@ -126,6 +127,7 @@ jobs:
           python tools/brand-name.py
           python tools/build-faq-schema.py
           python tools/cms.py extract
+          python tools/bundle-css.py
           python tools/stamp-assets.py
           python tools/build-seo.py
           python tools/build-redirects.py

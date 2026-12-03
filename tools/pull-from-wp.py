@@ -62,7 +62,7 @@ WP_PASS = os.environ.get('WP_APP_PASSWORD') or ''
 
 TONES = {'natural', 'reg', 'commercial', 'neutral', 'sand'}
 MAX_IMAGE_WIDTH = 900          # product shots are never shown larger than this
-JPEG_QUALITY = 82
+WEBP_QUALITY = 80         # WebP for every image from WordPress (03/12/2026)
 
 
 def die(msg):
@@ -173,11 +173,20 @@ def grab_image(url, slug, prefix='product', max_width=None):
     if not url:
         return None
 
-    ext = os.path.splitext(urllib.parse.urlparse(url).path)[1].lower()
-    if ext not in ('.jpg', '.jpeg', '.png', '.webp'):
-        ext = '.jpg'
-    name = f'{prefix}-{slug}{".jpg" if ext != ".png" else ".png"}'
+    # WebP, whatever was uploaded: a quarter of a JPEG's weight or less at the
+    # same look, and every browser shows it (PageSpeed, 03/12/2026). The name
+    # carries a fingerprint of the upload (the CMS images already have one in
+    # their slug), so a replaced photo gets a new address and can be cached
+    # for long; the file it replaces is deleted.
+    tag = '' if prefix == 'cms' else '-' + hashlib.sha1(url.encode('utf-8')).hexdigest()[:8]
+    name = f'{prefix}-{slug}{tag}.webp'
     dest = os.path.join(IMG_DIR, name)
+    if prefix != 'cms':
+        old = re.compile(rf'^{re.escape(prefix)}-{re.escape(slug)}(?:-[0-9a-f]{{8}})?\.(?:jpe?g|png|webp)$')
+        for other in os.listdir(IMG_DIR):
+            if other != name and old.match(other):
+                os.remove(os.path.join(IMG_DIR, other))
+                print(f'  removed replaced image {other}')
     rel = f'assets/img/{name}'
 
     if _seen_sources.get(rel) == url and os.path.exists(dest):
@@ -212,18 +221,10 @@ def grab_image(url, slug, prefix='product', max_width=None):
         return rel
 
     im = Image.open(io.BytesIO(blob))
-    if im.mode in ('RGBA', 'P', 'LA') and ext == '.png':
-        im = im.convert('RGBA')
-        save_args = {}
-        fmt = 'PNG'
-    else:
-        if im.mode != 'RGB':
-            bg = Image.new('RGB', im.size, (255, 255, 255))
-            im = im.convert('RGBA')
-            bg.paste(im, mask=im.split()[-1])
-            im = bg
-        save_args = {'quality': JPEG_QUALITY, 'optimize': True, 'progressive': True}
-        fmt = 'JPEG'
+    # Transparency is kept (WebP has it); everything else becomes plain RGB.
+    im = im.convert('RGBA') if im.mode in ('RGBA', 'P', 'LA') else im.convert('RGB')
+    save_args = {'quality': WEBP_QUALITY, 'method': 6}
+    fmt = 'WEBP'
 
     width = max_width or MAX_IMAGE_WIDTH
     if im.width > width:

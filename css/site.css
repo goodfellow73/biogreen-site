@@ -1797,7 +1797,8 @@ ol.bg-route { list-style: none; padding: 0; margin: 48px 0 0; }
   background: var(--color-green-tint); color: var(--color-green);
 }
 .hero__sub--mobile { display: none; }
-.hero__img--mobile { display: none; }
+/* One <picture>: a phone downloads only its own image (03/12/2026). */
+.hero__picture { display: contents; }
 
 /* ---- Home hero, computer: the photo is the background of the whole
    opening, products at the bottom; the text sits centred over a light wash;
@@ -1852,11 +1853,10 @@ ol.bg-route { list-style: none; padding: 0; margin: 48px 0 0; }
   .hero .btn-row { flex-direction: column; align-items: stretch; }
   .hero .btn-row .bg-btn { width: 100%; }
   /* The phone photo, when there is one: whole (3:1), no fade, no crop. */
-  .hero__media:has(.hero__img--mobile:not([hidden])) {
+  .hero__media:has(.hero__src--mobile[srcset]) {
     -webkit-mask-image: none; mask-image: none;
   }
-  .hero__media:has(.hero__img--mobile:not([hidden])) .hero__img { display: none; }
-  .hero__img--mobile:not([hidden]) {
+  .hero__media:has(.hero__src--mobile[srcset]) .hero__img {
     display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: contain;
   }
   .hero__trust {
