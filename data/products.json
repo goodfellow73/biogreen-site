@@ -281,6 +281,26 @@
       "published": true
     },
     {
+      "slug": "phosphatidylserine",
+      "name": "פוספטידילסרין (Phosphatidylserine)",
+      "category": "raw-materials",
+      "image": "assets/img/product-phosphatidylserine-63665328.webp",
+      "imageAlt": "ערימת אבקת פוספטידילסרין בצבע קרם בהיר ולידה גרעיני חמנייה ופרח חמנייה, על רקע לבן",
+      "labels": [
+        {
+          "text": "פוספוליפידים",
+          "tone": "reg"
+        }
+      ],
+      "benefits": [
+        "לתעשיית התוספים",
+        "אספקה בכמויות",
+        "אישורי איכות"
+      ],
+      "featured": null,
+      "published": true
+    },
+    {
       "slug": "detox-cool-mint",
       "name": "פדים לניקוי רעלים מנטה",
       "category": "detox-patches",
