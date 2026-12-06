@@ -241,11 +241,11 @@
       "published": true
     },
     {
-      "slug": "bcaa",
-      "name": "BCAA אינסטנט ו-L-לאוצין",
+      "slug": "nac",
+      "name": "NAC (אן-אצטיל ציסטאין)",
       "category": "raw-materials",
-      "image": "assets/img/product-bcaa-132ee2ff.webp",
-      "imageAlt": "ערימת אבקת BCAA לבנה ועדינה ולידה כוס מים שבה האבקה מתמוססת, על רקע לבן",
+      "image": "assets/img/product-nac-dd48b79e.webp",
+      "imageAlt": "ערימת אבקת NAC לבנה ולידה צלוחית זכוכית עם מעט אבקה ומרית מתכת, על רקע לבן",
       "labels": [
         {
           "text": "חומצות אמינו",
@@ -274,6 +274,26 @@
       ],
       "benefits": [
         "לתעשיית המזון והתוספים",
+        "אספקה בכמויות",
+        "אישורי איכות"
+      ],
+      "featured": null,
+      "published": true
+    },
+    {
+      "slug": "bcaa",
+      "name": "BCAA אינסטנט ו-L-לאוצין",
+      "category": "raw-materials",
+      "image": "assets/img/product-bcaa-132ee2ff.webp",
+      "imageAlt": "ערימת אבקת BCAA לבנה ועדינה ולידה כוס מים שבה האבקה מתמוססת, על רקע לבן",
+      "labels": [
+        {
+          "text": "חומצות אמינו",
+          "tone": "reg"
+        }
+      ],
+      "benefits": [
+        "לתעשיית התוספים",
         "אספקה בכמויות",
         "אישורי איכות"
       ],
