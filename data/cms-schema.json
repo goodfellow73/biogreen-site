@@ -2780,11 +2780,6 @@
       ]
     },
     {
-      "url": "/knowledge/article-166/",
-      "label": "מאמר סוגי מגנזיום: מה ההבדל בין ביסגליצינאט, ציטראט ושאר הצורות",
-      "anchors": []
-    },
-    {
       "url": "/knowledge/detox-patches/",
       "label": "ידע פדים לניקוי רעלים",
       "anchors": [
@@ -3078,6 +3073,11 @@
     {
       "url": "/knowledge/longevity/",
       "label": "מאמר לונג'יביטי",
+      "anchors": []
+    },
+    {
+      "url": "/knowledge/magnesium-types/",
+      "label": "מאמר סוגי מגנזיום: מה ההבדל בין ביסגליצינאט, ציטראט ושאר הצורות",
       "anchors": []
     },
     {
