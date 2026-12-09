@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  BioGreen Products
  * Description:  Product catalogue for the BioGreen static site. Registers the product type, its fields, and rebuilds the site when a product is saved.
- * Version:      1.15.0
+ * Version:      1.15.1
  * Requires PHP: 7.4
  *
  * WordPress is the editor here, never the runtime. The published site is static
@@ -16,6 +16,7 @@
  * checked against the file that was sent.
  *
  * Changelog
+ * 1.15.1 A reminder to every administrator until two-step login (Two Factor) is on.
  * 1.15.0 Security (the client's check, 09/12/2026): the front end of this
  *        WordPress redirects to www.bio-green.co.il and is noindex; no version
  *        in head/feeds, readme.html removed; auto-updates on; "admin" renamed
@@ -123,7 +124,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const BIOGREEN_VERSION = '1.15.0';
+const BIOGREEN_VERSION = '1.15.1';
 
 const BIOGREEN_TONES = [
 	'natural'    => 'ירוק — טבעי',
@@ -2619,4 +2620,21 @@ add_action( 'init', function () {
 	}
 	update_option( 'biogreen_login_slug_set', BIOGREEN_VERSION, false );
 	update_option( 'whl_page', 'biologin' );
+} );
+
+/* 1.15.1: every administrator is asked, on each admin screen, to turn on
+   two-step login (the Two Factor plugin) until they have. A reminder, not a
+   lock: a lock-out of the only administrator is worse than the risk. */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'Two_Factor_Core' )
+		|| Two_Factor_Core::is_user_using_two_factor( get_current_user_id() ) ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-warning"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>',
+		esc_html( 'אימות דו-שלבי עדיין לא מופעל בחשבון שלך.' ),
+		esc_html( 'נדרש לכל מנהל באתר: באפשרויות Two-Factor בפרופיל, להפעיל "Authenticator App" (Google Authenticator או דומה) ולשמור קודי גיבוי.' ),
+		esc_url( admin_url( 'profile.php#two-factor-options' ) ),
+		esc_html( 'להפעלה בפרופיל ←' )
+	);
 } );
