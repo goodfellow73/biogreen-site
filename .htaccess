@@ -9,6 +9,13 @@ AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Any other name this host answers to (Hostinger's temporary
+# *.hostingersite.com address, the bare IP) served a full copy of the site,
+# with a canonical rewritten to itself: it goes to the real site instead
+# (the client's check, 09/12/2026).
+RewriteCond %{HTTP_HOST} !^(?:www\.)?bio-green\.co\.il$ [NC]
+RewriteRule ^ https://www.bio-green.co.il%{REQUEST_URI} [R=301,L,NE]
+
 # One address: https and www (a proxy in front may terminate TLS and say so
 # in X-Forwarded-Proto).
 RewriteCond %{HTTP_HOST} ^bio-green\.co\.il$ [NC]
