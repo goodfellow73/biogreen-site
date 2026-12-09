@@ -2,7 +2,7 @@
 /**
  * Plugin Name:  BioGreen Products
  * Description:  Product catalogue for the BioGreen static site. Registers the product type, its fields, and rebuilds the site when a product is saved.
- * Version:      1.14.0
+ * Version:      1.15.0
  * Requires PHP: 7.4
  *
  * WordPress is the editor here, never the runtime. The published site is static
@@ -16,6 +16,10 @@
  * checked against the file that was sent.
  *
  * Changelog
+ * 1.15.0 Security (the client's check, 09/12/2026): the front end of this
+ *        WordPress redirects to www.bio-green.co.il and is noindex; no version
+ *        in head/feeds, readme.html removed; auto-updates on; "admin" renamed
+ *        "bioadmin" and the login page set to /biologin (WPS Hide Login), once.
  * 1.14.0 The privacy policy page (/privacy/): sections edited as paragraphs and
  *        "- " bullets in one field. The guide form's privacy note, if still
  *        the original text, gets its link to the policy (once).
@@ -119,7 +123,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const BIOGREEN_VERSION = '1.14.0';
+const BIOGREEN_VERSION = '1.15.0';
 
 const BIOGREEN_TONES = [
 	'natural'    => 'ירוק — טבעי',
@@ -2514,4 +2518,105 @@ add_action( 'admin_init', function () {
 	if ( $done ) {
 		biogreen_trigger_build();
 	}
+} );
+
+/* ==========================================================================
+   1.15.0 — security of this WordPress (the client's passive check, 09/12/2026).
+
+   WordPress here is only the editing back office: the public site is the
+   static build at www.bio-green.co.il, which reads WordPress through the REST
+   API and the uploads folder. So everything a visitor could reach at this
+   address besides those two is closed:
+   ========================================================================== */
+
+const BIOGREEN_PUBLIC_SITE = 'https://www.bio-green.co.il/';
+
+/* Every front-end address (pages, author archives such as ?author=1, feeds,
+   search, sitemaps) goes to the real site, for anyone but a logged-in editor
+   (who may preview). wp-admin, the login page, the REST API, admin-ajax and
+   cron never pass through template_redirect, and /wp-content/uploads is
+   served as plain files: the build and the editors are untouched. */
+add_action( 'template_redirect', function () {
+	if ( is_robots() || is_favicon() || current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	wp_redirect( BIOGREEN_PUBLIC_SITE, 301, 'BioGreen' );
+	exit;
+}, 0 );
+
+// Nothing here is for search engines, whatever robots.txt the host adds.
+add_filter( 'robots_txt', function () {
+	return "User-agent: *\nDisallow: /\n";
+}, 99 );
+add_action( 'send_headers', function () {
+	header( 'X-Robots-Tag: noindex, nofollow', true );
+} );
+add_action( 'login_init', function () {
+	header( 'X-Robots-Tag: noindex, nofollow', true );
+} );
+add_filter( 'rest_post_dispatch', function ( $response ) {
+	if ( $response instanceof WP_REST_Response ) {
+		$response->header( 'X-Robots-Tag', 'noindex, nofollow' );
+	}
+	return $response;
+} );
+
+// The WordPress version is not announced (meta generator, feeds, scripts).
+remove_action( 'wp_head', 'wp_generator' );
+add_filter( 'the_generator', '__return_empty_string' );
+remove_action( 'wp_head', 'feed_links', 2 );
+remove_action( 'wp_head', 'feed_links_extra', 3 );
+remove_action( 'wp_head', 'rsd_link' );
+remove_action( 'wp_head', 'wlwmanifest_link' );
+
+/* readme.html and license.txt name the WordPress version; a core update puts
+   them back, so they are removed again after every update. */
+function biogreen_remove_version_files() {
+	foreach ( [ 'readme.html', 'license.txt' ] as $file ) {
+		$path = ABSPATH . $file;
+		if ( file_exists( $path ) ) {
+			@unlink( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+		}
+	}
+}
+add_action( 'admin_init', 'biogreen_remove_version_files' );
+add_action( 'upgrader_process_complete', 'biogreen_remove_version_files', 20 );
+
+// Security fixes arrive on their own: WordPress, plugins and themes.
+add_filter( 'allow_major_auto_core_updates', '__return_true' );
+add_filter( 'allow_minor_auto_core_updates', '__return_true' );
+add_filter( 'auto_update_plugin', '__return_true' );
+add_filter( 'auto_update_theme', '__return_true' );
+
+/* Once: the administrator "admin" (a name every attacker tries first, and
+   the author slug /author/admin/ gave it away) becomes "bioadmin". Same
+   account, password, content and two-factor setup; only the name changes, so
+   whoever is logged in as admin is asked to log in again, as bioadmin. */
+add_action( 'init', function () {
+	if ( get_option( 'biogreen_admin_renamed' ) ) {
+		return;
+	}
+	update_option( 'biogreen_admin_renamed', BIOGREEN_VERSION, false );
+	$user = get_user_by( 'login', 'admin' );
+	if ( ! $user || username_exists( 'bioadmin' ) ) {
+		return;
+	}
+	global $wpdb;
+	$fields = [ 'user_login' => 'bioadmin', 'user_nicename' => 'bioadmin' ];
+	if ( 'admin' === $user->display_name ) {
+		$fields['display_name'] = 'bioadmin';
+	}
+	$wpdb->update( $wpdb->users, $fields, [ 'ID' => $user->ID ] );
+	clean_user_cache( $user );
+} );
+
+/* Once: the login page moves to /biologin (WPS Hide Login keeps it in
+   whl_page; /wp-login.php and /wp-admin then answer 404 to visitors). Set a
+   single time, so it can still be changed later in Settings > General. */
+add_action( 'init', function () {
+	if ( get_option( 'biogreen_login_slug_set' ) ) {
+		return;
+	}
+	update_option( 'biogreen_login_slug_set', BIOGREEN_VERSION, false );
+	update_option( 'whl_page', 'biologin' );
 } );

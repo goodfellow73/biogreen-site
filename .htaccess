@@ -122,6 +122,16 @@ RewriteRule ^(?:shop|product|product-category)(?:/.*)?$ /products/? [R=301,L]
 # ?v= stamp that changes with their content: a year, never re-checked.
 # Images from WordPress carry a fingerprint in their name; the site's own
 # keep theirs for long too: 30 days (PageSpeed, 03/12/2026).
+# Security headers (the client's check, 09/12/2026). No full CSP yet: it
+# must first be tried against GA4, the Meta Pixel, Make and the a11y panel.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
 <IfModule mod_headers.c>
 <FilesMatch "\.html$">
 Header set Cache-Control "no-cache"
