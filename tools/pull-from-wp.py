@@ -30,6 +30,7 @@ import io
 import json
 import os
 import re
+import socket
 import sys
 import time
 import urllib.error
@@ -76,6 +77,19 @@ def die(msg):
 # failing outright meant a false-alarm email for an edit that was fine.
 RETRY_WAITS = (5, 15, 30)
 TRANSIENT = {429, 500, 502, 503, 504}
+
+
+# IPv4 only. The WordPress host (Hostinger's CDN) has IPv6 addresses too, and
+# GitHub's build machines have no IPv6 route: builds failed now and then with
+# "[Errno 101] Network is unreachable" (03/12 and 16/12/2026).
+_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_only(host, port, family=0, *args, **kwargs):
+    return _getaddrinfo(host, port, socket.AF_INET, *args, **kwargs)
+
+
+socket.getaddrinfo = _ipv4_only
 
 
 def fetch(req, timeout):
