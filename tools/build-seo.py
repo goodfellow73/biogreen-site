@@ -61,10 +61,52 @@ def share_image(src, page_dir):
             s = attr(re.search(r'<img\b[^>]*>', m.group(0)).group(0), 'src') or ''
             path = os.path.normpath(os.path.join(page_dir, s.split('?')[0])).replace(os.sep, '/')
             if (s and not s.startswith(('http', 'data:')) and os.path.exists(os.path.join(ROOT, path))
-                    and not path.endswith('placeholder-product.jpg')       # no photo yet: the site's own
-                    and not path.endswith('.webp')):     # not every network previews WebP: the site's JPEG
-                return path
+                    and not path.endswith('placeholder-product.jpg')):     # no photo yet: the site's own
+                # Not every network previews WebP: a JPEG copy for sharing.
+                return jpeg_copy(path) if path.endswith('.webp') else path
     return DEFAULT_IMAGE
+
+
+SHARE_DIR = 'assets/img/share'      # JPEG copies of WebP photos, for link previews
+_share_used = set()
+
+
+def jpeg_copy(path):
+    """assets/img/x.webp -> assets/img/share/x.jpg (made once; the WebP name
+    carries a fingerprint, so a new photo makes a new copy). The article's or
+    product's own picture in a shared link (the client, 16/12/2026), not the
+    site's default."""
+    name = os.path.splitext(os.path.basename(path))[0] + '.jpg'
+    out = f'{SHARE_DIR}/{name}'
+    _share_used.add(name)
+    dest = os.path.join(ROOT, out)
+    if not os.path.exists(dest):
+        try:
+            from PIL import Image
+        except ImportError:
+            return DEFAULT_IMAGE
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with Image.open(os.path.join(ROOT, path)) as im:
+            if im.mode in ('RGBA', 'LA', 'P'):
+                im = im.convert('RGBA')
+                bg = Image.new('RGB', im.size, (255, 255, 255))
+                bg.paste(im, mask=im.split()[-1])
+                im = bg
+            else:
+                im = im.convert('RGB')
+            if im.width > 1200:
+                im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
+            im.save(dest, 'JPEG', quality=85, optimize=True, progressive=True)
+    return out
+
+
+def drop_unused_share_copies():
+    folder = os.path.join(ROOT, SHARE_DIR)
+    if not os.path.isdir(folder):
+        return
+    for name in os.listdir(folder):
+        if name not in _share_used:
+            os.remove(os.path.join(folder, name))
 
 
 def head_block(src, rel, page_dir):
@@ -158,6 +200,8 @@ def main():
             changed.append(rel or '/')
         if not noindex(new):
             listed.append(SITE_URL + rel)
+
+    drop_unused_share_copies()
 
     outputs = {
         'sitemap.xml': '<?xml version="1.0" encoding="UTF-8"?>\n'
