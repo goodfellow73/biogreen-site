@@ -321,6 +321,26 @@
       "published": true
     },
     {
+      "slug": "creatine",
+      "name": "קריאטין (Creatine)",
+      "category": "raw-materials",
+      "image": "assets/img/placeholder-product.jpg",
+      "imageAlt": "",
+      "labels": [
+        {
+          "text": "תוספי ספורט",
+          "tone": "reg"
+        }
+      ],
+      "benefits": [
+        "לתעשיית התוספים",
+        "למפעלים בישראל",
+        "מענה אישי"
+      ],
+      "featured": null,
+      "published": true
+    },
+    {
       "slug": "detox-cool-mint",
       "name": "פדים לניקוי רעלים מנטה",
       "category": "detox-patches",
