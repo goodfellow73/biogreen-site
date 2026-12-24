@@ -47,6 +47,69 @@ const FORMS = {
 (function () {
   'use strict';
 
+  /* ---------- bot checks (the client, 24/12/2026) ----------
+     Bot leads were reaching the CRM. Every form gets three checks before it
+     sends, none of which adds a field to the payload Make receives:
+       1. A trap field people never see. Bots fill every input; if it has a
+          value the form is not sent, and the bot is shown the usual thank-you
+          so it learns nothing. Its name and autocomplete="off" plus the
+          password-manager opt-outs keep browsers from filling it.
+       2. A send within 3 seconds of the page loading: a person cannot read
+          and fill a form that fast. The details stay, a note asks to check
+          them and send again.
+       3. A web address in the name or company: the usual spam payload. The
+          field is marked and a note asks for the name alone. */
+  const TRAP = { name: 'bg_extra_ref', minMs: 3000 };
+  const PAGE_START = Date.now();
+  const URL_IN_TEXT = /https?:\/\/|www\.|[a-z0-9-]\.(com|net|org|info|biz|io|co|il|ru|cn|xyz|top|site|online|shop|store|app|link|click|me|us|uk)(\/|\b)/i;
+
+  function addTrap(form) {
+    if (form.querySelector('[name="' + TRAP.name + '"]')) return;
+    const box = document.createElement('div');
+    box.className = 'sr-only';
+    box.setAttribute('aria-hidden', 'true');
+    const id = TRAP.name + '-' + (form.id || Math.random().toString(36).slice(2, 8));
+    box.innerHTML = '<label for="' + id + '">לא למלא</label>' +
+      '<input type="text" id="' + id + '" name="' + TRAP.name + '" tabindex="-1" ' +
+      'autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore>';
+    form.insertBefore(box, form.firstChild);
+  }
+
+  /* One note per form for the two "please fix" cases. */
+  function checkNote(form, text) {
+    let note = form.querySelector('[data-check-note]');
+    if (!note) {
+      note = document.createElement('p');
+      note.setAttribute('data-check-note', '');
+      note.className = 'form-error';
+      note.setAttribute('role', 'alert');
+      form.querySelector('button[type="submit"]').insertAdjacentElement('afterend', note);
+    }
+    note.textContent = text;
+    note.hidden = false;
+  }
+
+  /* 'trap' (send nothing, look sent), 'fix' (note shown) or '' (go ahead). */
+  function botCheck(form) {
+    const trap = form.querySelector('[name="' + TRAP.name + '"]');
+    if (trap && trap.value) return 'trap';
+    const urlField = Array.prototype.find.call(
+      form.querySelectorAll('[name="name"], [name="company"]'),
+      function (f) { return !f.disabled && URL_IN_TEXT.test(f.value || ''); });
+    if (urlField) {
+      const field = urlField.closest('.bg-field');
+      if (field) field.classList.add('bg-field--error');
+      checkNote(form, 'בשדות השם ושם החברה יש לכתוב שם בלבד, בלי כתובת אתר. נא לתקן ולשלוח שוב.');
+      urlField.focus();
+      return 'fix';
+    }
+    if (Date.now() - PAGE_START < TRAP.minMs) {
+      checkNote(form, 'הטופס נשלח מהר מדי. נא לבדוק את הפרטים וללחוץ שוב על שליחה.');
+      return 'fix';
+    }
+    return '';
+  }
+
   /* ---------- form submission ---------- */
 
   /* Build the payload for one form.
@@ -61,6 +124,7 @@ const FORMS = {
     const data = { form_type: form.getAttribute('data-form-type') || 'unknown' };
 
     new FormData(form).forEach(function (value, key) {
+      if (key === TRAP.name) return;   // the bot trap never goes to Make
       data[key] = typeof value === 'string' ? value.trim() : value;
     });
 
@@ -212,13 +276,24 @@ const FORMS = {
     const button = form.querySelector('button[type="submit"]');
     const label = button && button.querySelector('span');
     const original = label && label.textContent;
+    addTrap(form);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       // One enquiry per send: a second submit while the first is on its way
       // (a double tap, Enter twice) is ignored — one row in Make, one Lead.
       if (form.dataset.sending) return;
+      const checkNoteEl = form.querySelector('[data-check-note]');
+      if (checkNoteEl) checkNoteEl.hidden = true;
       if (!validate(form)) return;
+      const verdict = botCheck(form);
+      if (verdict === 'fix') return;
+      if (verdict === 'trap') {
+        // No send, no Lead event; the bot sees the normal thank-you.
+        form.reset();
+        onSuccess(false);
+        return;
+      }
       form.dataset.sending = '1';
 
       const note = form.querySelector('[data-send-error]');
