@@ -1650,6 +1650,12 @@ ol.bg-route { list-style: none; padding: 0; margin: 48px 0 0; }
 .dp-hero__lead { font-size: var(--fs-subtitle); color: var(--text-muted); max-width: 680px; margin: 0 0 16px; }
 .dp-hero__points { margin: 0 0 26px; }
 .dp-part { scroll-margin-top: 96px; }
+/* The factory video: the text's width, 16:9 at any size. */
+.dp-video {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 10px;
+  border-radius: var(--radius-md); overflow: hidden; background: #000;
+}
+.dp-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .article__content .dp-note { font-size: 15px; color: var(--text-muted); }
 
 .dp-editions {

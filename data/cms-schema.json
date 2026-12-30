@@ -630,6 +630,33 @@
           ]
         },
         {
+          "id": "video",
+          "label": "סרטון המפעל",
+          "fields": [
+            {
+              "key": "video.title",
+              "label": "כותרת",
+              "type": "text",
+              "value": "הצצה למפעל של Kenrico ביפן",
+              "help": ""
+            },
+            {
+              "key": "video.url",
+              "label": "כתובת הסרטון ב-Vimeo",
+              "type": "text",
+              "value": "https://player.vimeo.com/video/1258097466?dnt=1&autoplay=0",
+              "help": "קישור לסרטון ב-Vimeo בלבד (vimeo.com/… או player.vimeo.com/video/…). קישור מאתר אחר לא יתקבל, והסרטון הקיים יישאר."
+            },
+            {
+              "key": "video.caption",
+              "label": "שורה מתחת לסרטון",
+              "type": "text",
+              "value": "הסרטון באדיבות Kenrico, יצרנית הפדים.",
+              "help": ""
+            }
+          ]
+        },
+        {
           "id": "guidelines",
           "label": "אופן השימוש המומלץ",
           "fields": [
@@ -2799,6 +2826,10 @@
         {
           "url": "/knowledge/detox-patches/#how",
           "label": "איך הפדים פועלים"
+        },
+        {
+          "url": "/knowledge/detox-patches/#factory-video",
+          "label": "סרטון המפעל"
         },
         {
           "url": "/knowledge/detox-patches/#guidelines",

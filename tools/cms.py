@@ -87,7 +87,7 @@ import json
 import os
 import re
 import sys
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = os.path.join(ROOT, 'data', 'cms-schema.json')
@@ -585,6 +585,39 @@ def write_toggle(open_tag, value):
     return re.sub(r'\s*(/?>)$', lambda m: f' class="{new}"{m.group(1)}', open_tag, count=1) if new else open_tag
 
 
+def vimeo_player(url):
+    """A Vimeo link as typed in WordPress (vimeo.com/ID, vimeo.com/ID/HASH,
+    player.vimeo.com/video/ID?h=HASH) as the player address, always with
+    dnt=1 (no tracking cookies) and autoplay=0: Kenrico's own Vimeo setting
+    plays this video by itself, and only the address overrides it. Anything
+    else: ''.
+    Embeds only: the video stays on Vimeo (the pads guide, 30/12/2026)."""
+    m = re.match(r'^(?:https?://)?(?:www\.)?(?:player\.)?vimeo\.com/(?:video/)?(\d+)(?:/([0-9a-f]+))?/?(?:\?(.*))?$',
+                 url.strip(), re.I)
+    if not m:
+        return ''
+    query = parse_qs(m.group(3) or '')
+    h = m.group(2) or (query.get('h') or [''])[0]
+    return f'https://player.vimeo.com/video/{m.group(1)}?' + (f'h={h}&' if re.fullmatch(r'[0-9a-f]+', h or '') else '') + 'dnt=1&autoplay=0'
+
+
+def sync_titles(src):
+    """An element with data-cms-title-from="KEY" (the pads guide's video)
+    takes its title attribute from that field's text, after
+    data-cms-title-prefix, so a renamed heading renames the player for
+    screen readers too."""
+    texts = {key: plain(inner) for key, _, _, _, _, _, inner in fields(src)}
+
+    def fix(m):
+        tag = m.group(0)
+        key = attr(tag, 'data-cms-title-from')
+        if not texts.get(key):
+            return tag
+        title = (attr(tag, 'data-cms-title-prefix') or '') + texts[key]
+        return set_attr(tag, 'title', title)
+    return re.sub(r'<[a-zA-Z]+\b[^>]*\sdata-cms-title-from="[^"]*"[^>]*>', fix, src)
+
+
 def write_field(open_tag, inner, value, page_dir=''):
     """New (open_tag, inner) for the element, with `value` written in.
     page_dir is the page's folder from the site root ('' for the home page),
@@ -598,7 +631,12 @@ def write_field(open_tag, inner, value, page_dir=''):
         return open_tag, write_blocks(value, page_dir)
     target = attr(open_tag, 'data-cms-attr')
     if target:
-        new = html.escape(re.sub(r'\s+', ' ', value).strip(), quote=True)
+        value = re.sub(r'\s+', ' ', value).strip()
+        if has_attr(open_tag, 'data-cms-vimeo'):
+            value = vimeo_player(value)
+            if not value:
+                return open_tag, inner      # not a Vimeo link: keep the page's
+        new = html.escape(value, quote=True)
         return re.sub(r'(\s%s=")[^"]*(")' % re.escape(target),
                       lambda m: m.group(1) + new + m.group(2), open_tag, count=1), inner
     if kind in ('text', 'long'):
@@ -790,6 +828,7 @@ def apply():
             end = element_end(src, start)
             close = src[start + len(open_tag) + len(inner):end]
             src = src[:start] + new_open + new_inner + close + src[end:]
+        src = sync_titles(src)
         if src != before:
             open(path, 'w', encoding='utf-8', newline='\n').write(src)
             changed.append(os.path.relpath(path, ROOT).replace(os.sep, '/'))
