@@ -12,7 +12,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/heebo-700-hebrew.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/assistant-400-hebrew.woff2" crossorigin>
 <link rel="stylesheet" href="../../css/design-system.css?v=aaede1e9">
-<link rel="stylesheet" href="../../css/site.css?v=e2f7e0d6">
+<link rel="stylesheet" href="../../css/site.css?v=5f170e07">
 <!-- seo:start (tools/build-seo.py) -->
 <link rel="canonical" href="https://www.bio-green.co.il/products/tart-cherry/">
 <meta property="og:type" content="website">
@@ -515,6 +515,10 @@
 
     <div class="site-footer__bottom">
       <nav class="site-footer__legal" aria-label="מידע משפטי">
+        <!-- The English page for foreign brands: hidden until it is published
+             in WordPress (tools/publish-en.py). -->
+        <a href="../../en/israel-importer/" lang="en" hreflang="en" data-en-link hidden>English</a>
+        <span class="site-footer__sep" aria-hidden="true" data-en-link hidden>|</span>
         <a href="../../about/">אודות ביו-גרין</a>
         <span class="site-footer__sep" aria-hidden="true">|</span>
         <button class="site-footer__cookies" type="button" data-cookie-settings>הגדרות עוגיות</button>
@@ -544,7 +548,7 @@
   </a>
 </div>
 
-<script src="../../js/site.js?v=882c05df"></script>
+<script src="../../js/site.js?v=2d70a6b2"></script>
 <script src="../../a11y/a11y-panel.js?v=8031d550" data-position="left" data-accent="#0B8F5A" data-lang="he" data-statement="../../accessibility/" data-bottom="92" defer></script>
 
 <script type="application/ld+json">

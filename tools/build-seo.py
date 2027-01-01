@@ -117,11 +117,13 @@ def head_block(src, rel, page_dir):
     img = share_image(src, page_dir)
     kind = 'article' if re.search(r'<img class="article__image"', src) else 'website'
     a = lambda s: html.escape(s, quote=True)
+    # The English page for foreign brands (01/01/2027) previews in English.
+    en = re.search(r'<html\b[^>]*\slang="en"', src) is not None
     lines = [START,
              f'<link rel="canonical" href="{a(url)}">',
              f'<meta property="og:type" content="{kind}">',
-             f'<meta property="og:site_name" content="{a(SITE_NAME)}">',
-             '<meta property="og:locale" content="he_IL">',
+             f'<meta property="og:site_name" content="{a("BioGreen" if en else SITE_NAME)}">',
+             f'<meta property="og:locale" content="{"en_US" if en else "he_IL"}">',
              f'<meta property="og:url" content="{a(url)}">',
              f'<meta property="og:title" content="{a(title)}">']
     if desc:

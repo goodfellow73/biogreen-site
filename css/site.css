@@ -2058,3 +2058,28 @@ ol.bg-route { list-style: none; padding: 0; margin: 48px 0 0; }
   .hero__lead { margin-bottom: 18px; }
   .hero__sub--mobile { margin-bottom: 20px; }
 }
+
+/* ==========================================================================
+   The English page for foreign brands (/en/israel-importer/, 01/01/2027)
+   The site is built right to left; this page is <html lang="en" dir="ltr">.
+   base.css fixes direction: rtl on <body>, so it is turned back here; the
+   rest of the layout uses logical properties and follows by itself.
+   ========================================================================== */
+[dir="ltr"] body { direction: ltr; }
+[dir="ltr"] .bg-input[type="tel"],
+[dir="ltr"] .bg-input[type="email"] { direction: ltr; text-align: left; }
+/* The footer's "English" link, until the page is published (publish-en.py). */
+[data-en-link][hidden] { display: none !important; }
+/* The opening's picture sits at the right here: its fade turns to face the text. */
+[dir="ltr"] .page-hero__bg {
+  mask-image: linear-gradient(to right, transparent, #000 70%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 70%);
+}
+/* Its footer has the brand and two columns, not four. */
+.site-footer__top--en { grid-template-columns: 1.3fr 1fr 1.1fr; }
+@media (max-width: 1080px) {
+  .site-footer__top--en { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .site-footer__top--en { grid-template-columns: 1fr; }
+}

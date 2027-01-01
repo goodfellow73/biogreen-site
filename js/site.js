@@ -7,6 +7,12 @@
 /* --------------------------------------------------------------------------
    CONTACT — the only place the phone / WhatsApp number lives.
    -------------------------------------------------------------------------- */
+/* The page's language. The English page for foreign brands (/en/, the
+   client, 01/01/2027) gets its texts from the same code: L('עברית', 'English')
+   gives the one that matches <html lang>. Every other page is Hebrew. */
+const EN = document.documentElement.lang === 'en';
+function L(he, en) { return EN ? en : he; }
+
 const CONTACT = {
   // The same line takes calls and WhatsApp.
   phone: '072-2503833',              // shown to the user (local format)
@@ -19,6 +25,7 @@ const CONTACT = {
   // A page without a label falls back to the generic line.
   whatsappMessage: 'שלום, הגעתי מ{page} באתר, אשמח לקבל פרטים.',
   whatsappMessageFallback: 'שלום, הגעתי מהאתר ואשמח לקבל פרטים.',
+  whatsappMessageEn: 'Hello, I found BioGreen\'s English page and would like more details.',
 };
 
 /* --------------------------------------------------------------------------
@@ -69,7 +76,7 @@ const FORMS = {
     box.className = 'sr-only';
     box.setAttribute('aria-hidden', 'true');
     const id = TRAP.name + '-' + (form.id || Math.random().toString(36).slice(2, 8));
-    box.innerHTML = '<label for="' + id + '">לא למלא</label>' +
+    box.innerHTML = '<label for="' + id + '">' + L('לא למלא', 'Leave empty') + '</label>' +
       '<input type="text" id="' + id + '" name="' + TRAP.name + '" tabindex="-1" ' +
       'autocomplete="off" data-lpignore="true" data-1p-ignore data-bwignore>';
     form.insertBefore(box, form.firstChild);
@@ -99,12 +106,14 @@ const FORMS = {
     if (urlField) {
       const field = urlField.closest('.bg-field');
       if (field) field.classList.add('bg-field--error');
-      checkNote(form, 'בשדות השם ושם החברה יש לכתוב שם בלבד, בלי כתובת אתר. נא לתקן ולשלוח שוב.');
+      checkNote(form, L('בשדות השם ושם החברה יש לכתוב שם בלבד, בלי כתובת אתר. נא לתקן ולשלוח שוב.',
+        'Please write only a name in the name and company fields, without a web address, and send again.'));
       urlField.focus();
       return 'fix';
     }
     if (Date.now() - PAGE_START < TRAP.minMs) {
-      checkNote(form, 'הטופס נשלח מהר מדי. נא לבדוק את הפרטים וללחוץ שוב על שליחה.');
+      checkNote(form, L('הטופס נשלח מהר מדי. נא לבדוק את הפרטים וללחוץ שוב על שליחה.',
+        'The form was sent too quickly. Please check your details and press Send again.'));
       return 'fix';
     }
     return '';
@@ -212,7 +221,8 @@ const FORMS = {
       note.setAttribute('data-send-error', '');
       note.className = 'form-error';
       note.setAttribute('role', 'alert');
-      note.textContent = 'השליחה נכשלה. נסו שוב, או דברו איתנו בוואטסאפ.';
+      note.textContent = L('השליחה נכשלה. נסו שוב, או דברו איתנו בוואטסאפ.',
+        'Sending failed. Please try again, or message us on WhatsApp.');
       form.querySelector('button[type="submit"]').insertAdjacentElement('afterend', note);
     }
     note.hidden = false;
@@ -299,7 +309,7 @@ const FORMS = {
       const note = form.querySelector('[data-send-error]');
       if (note) note.hidden = true;
       if (button) button.disabled = true;
-      if (label) label.textContent = 'שולח…';
+      if (label) label.textContent = L('שולח…', 'Sending…');
 
       const sent = payloadOf(form);
       send(form).then(function () {
@@ -377,7 +387,7 @@ const FORMS = {
   /* ---------- contact links ---------- */
 
   const pageLabel = (document.body.getAttribute('data-page-label') || '').trim();
-  const waText = pageLabel
+  const waText = EN ? CONTACT.whatsappMessageEn : pageLabel
     ? CONTACT.whatsappMessage.replace('{page}', pageLabel)
     : CONTACT.whatsappMessageFallback;
   const waHref = 'https://wa.me/' + CONTACT.whatsapp +
@@ -409,7 +419,7 @@ const FORMS = {
     navToggle.addEventListener('click', function () {
       const open = navToggle.getAttribute('aria-expanded') === 'true';
       navToggle.setAttribute('aria-expanded', String(!open));
-      navToggle.setAttribute('aria-label', open ? 'פתיחת תפריט' : 'סגירת תפריט');
+      navToggle.setAttribute('aria-label', open ? L('פתיחת תפריט', 'Open menu') : L('סגירת תפריט', 'Close menu'));
       navToggle.querySelector('use').setAttribute('href', open ? '#i-menu' : '#i-x');
       mobileNav.hidden = open;
     });
@@ -651,7 +661,9 @@ const FORMS = {
     if (!r.width) return;
     const root = document.documentElement.style;
     root.setProperty('--a11y-m-top', Math.round(r.top + (r.height - 38) / 2) + 'px');
-    root.setProperty('--a11y-m-left', Math.round(r.right + 10) + 'px');
+    // Beside it on the page's side: right of it in Hebrew, left of it on the
+    // English page, where the menu button is at the right edge (38px wide).
+    root.setProperty('--a11y-m-left', Math.round(EN ? r.left - 10 - 38 : r.right + 10) + 'px');
   }
   placeA11y();
   window.addEventListener('resize', placeA11y);
@@ -820,7 +832,17 @@ const FORMS = {
 
   const KEY = 'bg-consent';
   const KINDS = ['analytics', 'marketing'];
-  const TEXT = {
+  const TEXT = EN ? {
+    bar: 'We use necessary cookies so that the site works properly. With your consent we also use ' +
+         'statistics and marketing cookies, to understand how the site is used and to show relevant ads. ' +
+         'You can change your choice at any time in "Cookie settings" at the bottom of the page. ' +
+         'For details see our ',
+    necessary: ['Necessary cookies', 'Needed for the site to work: keeping your choice here and the accessibility settings. Always on.'],
+    analytics: ['Statistics', 'Help us understand how the site is used and improve it (Google Analytics).'],
+    marketing: ['Marketing', 'Let us show you relevant ads on Facebook and Instagram and measure them (Meta Pixel).'],
+    policy: 'privacy policy (in Hebrew)',
+  } : {
+    policy: 'מדיניות הפרטיות',
     bar: 'אנחנו משתמשים בעוגיות הכרחיות כדי שהאתר יפעל כראוי. באישורכם נשתמש גם בעוגיות ' +
          'סטטיסטיקה ושיווק, כדי להבין איך משתמשים באתר ולהציג מודעות רלוונטיות. ' +
          'אפשר לשנות את הבחירה בכל עת ב"הגדרות עוגיות" בתחתית האתר. ' +
@@ -842,7 +864,7 @@ const FORMS = {
     a.href = POLICY;
     a.target = '_blank';
     a.rel = 'noopener';
-    a.textContent = 'מדיניות הפרטיות';
+    a.textContent = TEXT.policy;
     return a;
   }
 
@@ -987,7 +1009,7 @@ const FORMS = {
   function buildBar() {
     bar = document.createElement('section');
     bar.className = 'cookie-bar';
-    bar.setAttribute('aria-label', 'הסכמה לעוגיות');
+    bar.setAttribute('aria-label', L('הסכמה לעוגיות', 'Cookie consent'));
     bar.hidden = true;
     const p = document.createElement('p');
     p.className = 'cookie-bar__text';
@@ -995,9 +1017,9 @@ const FORMS = {
     p.append(policyLink(), '.');
     const actions = document.createElement('div');
     actions.className = 'cookie-bar__actions';
-    actions.appendChild(button('bg-btn--primary', 'אישור הכל', all));
-    actions.appendChild(button('bg-btn--secondary', 'דחייה', none));
-    actions.appendChild(button('bg-btn--ghost cookie-bar__settings', 'הגדרות', openSettings));
+    actions.appendChild(button('bg-btn--primary', L('אישור הכל', 'Accept all'), all));
+    actions.appendChild(button('bg-btn--secondary', L('דחייה', 'Reject'), none));
+    actions.appendChild(button('bg-btn--ghost cookie-bar__settings', L('הגדרות', 'Settings'), openSettings));
     bar.appendChild(p);
     bar.appendChild(actions);
     // First in the Tab order, right after "דילוג לתוכן הראשי", so a keyboard
@@ -1034,24 +1056,24 @@ const FORMS = {
     dialog.className = 'info-dialog cookie-dialog';
     dialog.setAttribute('aria-labelledby', 'cookie-dialog-title');
     dialog.innerHTML =
-      '<div class="info-dialog__head"><button class="modal__close" type="button" aria-label="סגירה">' +
+      '<div class="info-dialog__head"><button class="modal__close" type="button" aria-label="' + L('סגירה', 'Close') + '">' +
       '<svg class="icon" width="24" height="24"><use href="#i-x"></use></svg></button></div>' +
-      '<div class="info-dialog__body"><h2 id="cookie-dialog-title">הגדרות עוגיות</h2>' +
-      '<p>בחרו אילו עוגיות להפעיל. אפשר לשנות את הבחירה בכל עת.</p>' +
+      '<div class="info-dialog__body"><h2 id="cookie-dialog-title">' + L('הגדרות עוגיות', 'Cookie settings') + '</h2>' +
+      '<p>' + L('בחרו אילו עוגיות להפעיל. אפשר לשנות את הבחירה בכל עת.', 'Choose which cookies to allow. You can change this at any time.') + '</p>' +
       '<div class="cookie-kinds"></div><div class="cookie-dialog__actions"></div></div>';
-    dialog.querySelector('.info-dialog__body > p').append(' לפרטים נוספים ראו ', policyLink(), '.');
+    dialog.querySelector('.info-dialog__body > p').append(L(' לפרטים נוספים ראו ', ' For details see our '), policyLink(), '.');
     const kinds = dialog.querySelector('.cookie-kinds');
     kinds.appendChild(row('necessary', true));
     KINDS.forEach(function (k) { kinds.appendChild(row(k, false)); });
     const actions = dialog.querySelector('.cookie-dialog__actions');
-    actions.appendChild(button('bg-btn--primary', 'שמירת הבחירה', function () {
+    actions.appendChild(button('bg-btn--primary', L('שמירת הבחירה', 'Save my choice'), function () {
       decide({
         analytics: dialog.querySelector('[name=analytics]').checked,
         marketing: dialog.querySelector('[name=marketing]').checked,
       });
     }));
-    actions.appendChild(button('bg-btn--secondary', 'אישור הכל', all));
-    actions.appendChild(button('bg-btn--secondary', 'דחייה', none));
+    actions.appendChild(button('bg-btn--secondary', L('אישור הכל', 'Accept all'), all));
+    actions.appendChild(button('bg-btn--secondary', L('דחייה', 'Reject'), none));
     dialog.querySelector('.modal__close').addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (e) {
       if (e.target !== dialog) return;

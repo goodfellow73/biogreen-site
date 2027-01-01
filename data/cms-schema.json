@@ -811,6 +811,256 @@
       ]
     },
     {
+      "id": "en-importer",
+      "label": "עמוד באנגלית למותגים זרים",
+      "file": "en/israel-importer/index.html",
+      "sections": [
+        {
+          "id": "seo",
+          "label": "תוצאות חיפוש בגוגל (SEO)",
+          "fields": [
+            {
+              "key": "seo.title",
+              "label": "כותרת בגוגל (Title)",
+              "type": "text",
+              "value": "Proper Importer of Dietary Supplements in Israel | BioGreen",
+              "help": ""
+            },
+            {
+              "key": "seo.description",
+              "label": "תיאור בגוגל (Meta Description)",
+              "type": "long",
+              "value": "BioGreen Natural Products Ltd. is registered with the Israeli Ministry of Health as a proper importer of dietary supplements, and helps foreign brands import and supply their products in Israel.",
+              "help": ""
+            }
+          ]
+        },
+        {
+          "id": "hero",
+          "label": "באנר ראשי",
+          "fields": [
+            {
+              "key": "hero.image",
+              "label": "תמונת רקע לבאנר",
+              "type": "image",
+              "value": "assets/img/bg-import-botanical.jpg",
+              "help": "תמונה רוחבית, לפחות 1600 פיקסלים ברוחב, בלי טקסט.",
+              "default": "assets/img/bg-import-botanical.jpg",
+              "decorative": true
+            },
+            {
+              "key": "hero.title",
+              "label": "כותרת ראשית (H1)",
+              "type": "text",
+              "value": "Your importer of dietary supplements in Israel",
+              "help": ""
+            },
+            {
+              "key": "hero.sub",
+              "label": "פסקה",
+              "type": "para",
+              "value": "BioGreen Natural Products Ltd. helps foreign brands and manufacturers bring dietary supplements, natural products and raw materials to the Israeli market.",
+              "help": "שורה חדשה = ירידת שורה. טקסט בתוך [[ ]] הוא הקישור."
+            },
+            {
+              "key": "hero.sub2",
+              "label": "משפט מודגש",
+              "type": "text",
+              "value": "From the first product and document review to import and supply.",
+              "help": ""
+            },
+            {
+              "key": "hero.button",
+              "label": "כפתור לטופס",
+              "type": "text",
+              "value": "Tell us about your product",
+              "help": ""
+            },
+            {
+              "key": "hero.whatsapp",
+              "label": "כפתור וואטסאפ",
+              "type": "text",
+              "value": "Message us on WhatsApp",
+              "help": ""
+            }
+          ]
+        },
+        {
+          "id": "audiences",
+          "label": "למי השירות מתאים",
+          "fields": [
+            {
+              "key": "audiences.title",
+              "label": "כותרת",
+              "type": "text",
+              "value": "Who we work with",
+              "help": ""
+            },
+            {
+              "key": "audiences.sub",
+              "label": "פסקה",
+              "type": "para",
+              "value": "Brands and manufacturers from abroad that want to sell their products in Israel through a local, registered importer.",
+              "help": "שורה חדשה = ירידת שורה. טקסט בתוך [[ ]] הוא הקישור."
+            },
+            {
+              "key": "audiences.items",
+              "label": "קהלי היעד",
+              "type": "lines",
+              "value": "Dietary supplement brands entering the Israeli market\nManufacturers of natural and health products\nSuppliers of raw materials for food and dietary supplements\nCompanies looking for a long-term partner in Israel",
+              "help": "פריט בכל שורה. מספר הפריטים קבוע: 4.",
+              "fixed": 4
+            }
+          ]
+        },
+        {
+          "id": "services",
+          "label": "השירותים",
+          "fields": [
+            {
+              "key": "services.title",
+              "label": "כותרת",
+              "type": "text",
+              "value": "What we do for you",
+              "help": ""
+            },
+            {
+              "key": "services.cards",
+              "label": "כרטיסי השירותים",
+              "type": "pairs",
+              "value": "A registered proper importer\nBioGreen is registered with the Israeli Ministry of Health as a proper importer of dietary supplements, so you do not need to register an importer of your own.\n\nRegulatory review\nWe review the product, the manufacturer’s documents and the Israeli requirements that apply to it, including Hebrew labelling and kosher requirements where relevant.\n\nImport coordination\nWe move the documents, approvals and import steps forward, and keep you updated along the way.\n\nSupply in Israel\nAfter import, we coordinate supply to businesses in Israel, as agreed with you.",
+              "help": "כותרת בשורה הראשונה והטקסט אחריה. שורה ריקה בין פריט לפריט. מספר הפריטים קבוע: 4.",
+              "fixed": 4,
+              "item_labels": [
+                "כותרת",
+                "טקסט"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "importer",
+          "label": "מסלול יבואן נאות",
+          "fields": [
+            {
+              "key": "importer.title",
+              "label": "כותרת",
+              "type": "text",
+              "value": "The proper importer route",
+              "help": ""
+            },
+            {
+              "key": "importer.lead",
+              "label": "שורת הדגשה",
+              "type": "text",
+              "value": "Sell dietary supplements in Israel without registering as an importer yourself",
+              "help": ""
+            },
+            {
+              "key": "importer.text",
+              "label": "פסקה ראשונה",
+              "type": "para",
+              "value": "BioGreen Natural Products Ltd. is registered as a proper importer of dietary supplements. Working with an importer that is already registered saves you the need to register on your own. BioGreen has been active since 2012 and helps businesses check the product’s fit, the manufacturer’s documents and the import requirements.",
+              "help": "שורה חדשה = ירידת שורה. טקסט בתוך [[ ]] הוא הקישור."
+            },
+            {
+              "key": "importer.text2",
+              "label": "פסקה שנייה",
+              "type": "para",
+              "value": "Whether a product fits this route is checked case by case, so the first review covers that too.",
+              "help": "שורה חדשה = ירידת שורה. טקסט בתוך [[ ]] הוא הקישור."
+            },
+            {
+              "key": "importer.button",
+              "label": "כפתור לטופס",
+              "type": "text",
+              "value": "Check your product",
+              "help": ""
+            }
+          ]
+        },
+        {
+          "id": "route",
+          "label": "איך זה עובד",
+          "fields": [
+            {
+              "key": "route.eyebrow",
+              "label": "שורה קטנה מעל הכותרת",
+              "type": "text",
+              "value": "Step by step",
+              "help": ""
+            },
+            {
+              "key": "route.title",
+              "label": "כותרת",
+              "type": "text",
+              "value": "How it works",
+              "help": ""
+            },
+            {
+              "key": "route.steps",
+              "label": "השלבים",
+              "type": "pairs",
+              "value": "Introductory call\nTell us about your product and your plans for Israel.\n\nProduct and document review\nWe review the product, its specifications and the manufacturer’s documents.\n\nRegulatory check\nWe check the requirements that apply in Israel.\n\nQuote\nA clear picture of the service and the expected costs.\n\nImport\nWe move the documents, coordination and import steps forward.\n\nSupply and ongoing support\nWe complete the process and coordinate supply as needed.",
+              "help": "כותרת בשורה הראשונה והטקסט אחריה. שורה ריקה בין פריט לפריט. מספר הפריטים קבוע: 6.",
+              "fixed": 6,
+              "item_labels": [
+                "שלב",
+                "תיאור"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "label": "טופס יצירת קשר (הטקסט שליד הטופס)",
+          "fields": [
+            {
+              "key": "contact.eyebrow",
+              "label": "שורה קטנה מעל הכותרת",
+              "type": "text",
+              "value": "Get in touch",
+              "help": ""
+            },
+            {
+              "key": "contact.title",
+              "label": "כותרת",
+              "type": "text",
+              "value": "Planning to sell your products in Israel?",
+              "help": ""
+            },
+            {
+              "key": "contact.text",
+              "label": "פסקה",
+              "type": "para",
+              "value": "Send us a few details about your product, and we will get back to you with a first assessment and a quote.",
+              "help": "שורה חדשה = ירידת שורה. טקסט בתוך [[ ]] הוא הקישור."
+            },
+            {
+              "key": "contact.hint",
+              "label": "משפט מודגש",
+              "type": "text",
+              "value": "You can also reach us at info@bio-green.co.il.",
+              "help": ""
+            }
+          ]
+        },
+        {
+          "id": "page",
+          "label": "הגדרות העמוד",
+          "fields": [
+            {
+              "key": "page.published",
+              "label": "לפרסם את העמוד: גוגל יוכל להציג אותו, והקישור English יופיע בתחתית האתר",
+              "type": "toggle",
+              "value": "0",
+              "help": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "glossary",
       "label": "עמוד מילון מושגים",
       "file": "knowledge/glossary/index.html",
@@ -2745,6 +2995,32 @@
       "url": "/contact/",
       "label": "צור קשר",
       "anchors": []
+    },
+    {
+      "url": "/en/israel-importer/",
+      "label": "באנגלית למותגים זרים",
+      "anchors": [
+        {
+          "url": "/en/israel-importer/#audiences",
+          "label": "למי השירות מתאים"
+        },
+        {
+          "url": "/en/israel-importer/#services",
+          "label": "השירותים"
+        },
+        {
+          "url": "/en/israel-importer/#importer",
+          "label": "מסלול יבואן נאות"
+        },
+        {
+          "url": "/en/israel-importer/#route",
+          "label": "איך זה עובד"
+        },
+        {
+          "url": "/en/israel-importer/#contact",
+          "label": "טופס יצירת קשר"
+        }
+      ]
     },
     {
       "url": "/import-regulation/",
